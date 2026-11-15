@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Toaster } from 'react-hot-toast'
 import './globals.css'
+import BookBridge from '@/components/BookBridge'
 
 export const metadata: Metadata = {
   title: 'Dojo Dispatch — SF6 AI Strategy Hub',
@@ -15,6 +16,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.6.0/dist/tabler-icons.min.css"
           rel="stylesheet"
         />
+        {/* The audiobook: the book first, then the shared fleet reader */}
+        <script src="/book.js" defer />
+        <script src="/fleet-audiobook.js" defer />
       </head>
       <body>
         <Toaster
@@ -28,6 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             },
           }}
         />
+        <BookBridge />
         {children}
       </body>
     </html>
