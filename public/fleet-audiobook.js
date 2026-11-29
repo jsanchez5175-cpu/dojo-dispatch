@@ -4,6 +4,8 @@
    resume to the second, back 15 seconds, reading speed, a sleep timer that fades
    out or stops at the end of the chapter, chapters marked as heard, lock-screen
    progress, and the next paragraph loaded ahead so there is no gap.
+   v5.4: pictures inside a chapter. A book may give plates(name,count) returning {paragraphIndex: url};
+   each shows after that paragraph, and the first one shows on a sealed chapter.
    v5.3: big buttons (the square on the player): three large controls on a black
    screen for the car or the dark; the screen stays on while it plays.
    "Our own Audible in every app": long-form chapters with art, read-along,
@@ -96,6 +98,7 @@ css.textContent=
 "#fabBar .t{flex:1;min-width:0;font-size:11px;color:"+ink+";white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"+
 "#fabBar button{background:none;border:none;color:"+ac+";font-size:17px;cursor:pointer;padding:4px 5px;min-width:30px;min-height:34px}"+
 "#fabBar button.sm{font-size:11px}"+
+".fab-plate{display:block;width:100%;border-radius:10px;margin:4px 0 18px}"+
 "#fabBig{position:fixed;inset:0;z-index:9999;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:5vh;padding:24px;text-align:center;font-family:"+font+"}"+
 "#fabBig .bt{font-size:20px;color:"+ink+";max-width:90%;line-height:1.35}"+
 "#fabBig .bs{font-size:13px;color:"+dim+";letter-spacing:.12em}"+
@@ -112,11 +115,12 @@ function read(n){
   var h='<div class="fab-in"><div style="display:flex;justify-content:space-between;align-items:center"><button class="fab-btn g" id="fabBack">← Chapters</button><div class="fab-k">'+(B.prefix==="night"?'Story ':'Chapter ')+k+' of '+ORDER.length+'</div></div>'+
     (a||v?'<div class="fab-art" style="background-image:url('+a+')">'+(v?'<video src="'+v+'" poster="'+a+'" autoplay muted loop playsinline onerror="this.remove()"></video>':'')+'</div>':'')+
     '<div class="fab-k" style="margin-top:6px">'+esc(B.book)+' · '+mins(n)+' min · read by '+esc(B.narrator)+(n===TASTE&&!prem()?' · free':'')+'</div><div class="fab-h">'+esc(c.t)+'</div>';
+  var PL={}; try{ PL=(B.plates&&B.plates(n,c.p.length))||{}; }catch(e){ PL={}; } var PK=Object.keys(PL);
   if(o){
     h+='<div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 16px"><button class="fab-btn" id="fabPlay">▶ Listen</button><button class="fab-btn g" id="fabNextCh">Next chapter</button></div>';
-    c.p.forEach(function(t,i){h+='<p class="fp" data-i="'+i+'">'+esc(t)+'</p>';});
+    c.p.forEach(function(t,i){h+='<p class="fp" data-i="'+i+'">'+esc(t)+'</p>'; if(PL[i]) h+='<img class="fab-plate" src="'+PL[i]+'" alt="" loading="lazy" onerror="this.remove()">';});
   }else{
-    h+='<p class="fp">'+esc(c.p[0])+'</p><p class="fp fade">'+esc((c.p[1]||"").slice(0,240))+'…</p>'+
+    h+='<p class="fp">'+esc(c.p[0])+'</p><p class="fp fade">'+esc((c.p[1]||"").slice(0,240))+'…</p>'+(PK.length?'<img class="fab-plate" src="'+PL[PK[0]]+'" alt="" loading="lazy" onerror="this.remove()">':'')+
       '<div style="border:1px solid '+line+';border-radius:12px;padding:16px;background:'+panel+';text-align:center"><div class="fab-k">'+(B.sealLabel?esc(B.sealLabel):'Chapter sealed · '+mins(n)+' minutes, narrated')+'</div>'+
       '<div style="font-size:13px;color:'+dim+';margin:9px 0 13px;line-height:1.6">'+esc(B.sealNote||'The first chapter is open to everyone. The rest of the book is for Premium.')+'</div>'+
       '<button class="fab-btn" id="fabUnseal">'+esc(B.sealBtn||'Unlock the book')+'</button> <button class="fab-btn g" id="fabTaste" style="margin-top:8px">Hear the free chapter</button></div>';
@@ -261,7 +265,7 @@ function init(){
     b2.onclick=function(){use(NIGHT);shelf();};
     if(anchor) anchor.parentNode.insertBefore(b2,anchor); else {b2.className="float"; b2.innerHTML='<div style="font-size:18px;color:'+ac+'">☾</div><div><b style="font-size:12px">The Night Book</b></div>'; document.body.appendChild(b2);} }
   try{speechSynthesis.getVoices();}catch(e){}
-  window.FAB={version:5.3,big:bigMode,shelf:shelf,read:read,play:play,pause:pause,stop:stop,back:back,speed:speed,sleep:sleep,heard:heard,audio:A,order:ORDER,state:st,use:use,main:function(){use(MAIN);shelf();},night:function(){ if(NIGHT){use(NIGHT);shelf();} }};
+  window.FAB={version:5.4,big:bigMode,shelf:shelf,read:read,play:play,pause:pause,stop:stop,back:back,speed:speed,sleep:sleep,heard:heard,audio:A,order:ORDER,state:st,use:use,main:function(){use(MAIN);shelf();},night:function(){ if(NIGHT){use(NIGHT);shelf();} }};
 }
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
 })();
