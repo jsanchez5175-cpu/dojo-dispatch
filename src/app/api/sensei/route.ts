@@ -8,7 +8,7 @@ export async function POST(req: Request) {
     const { messages } = await req.json();
     const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
     const resp = await anthropic.messages.create({
-      model: 'claude-sonnet-4-5-20250929',
+      model: 'claude-sonnet-4-6',
       max_tokens: 1024,
       system: 'You are AI Sensei, an expert on Street Fighter 6 — strategy, players, events, results, patch notes, meta and frame data. Be concise, accurate, and helpful.',
       messages,
