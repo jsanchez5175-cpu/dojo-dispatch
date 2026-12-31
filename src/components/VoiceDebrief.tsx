@@ -25,7 +25,7 @@ export default function VoiceDebrief() {
       const rec = new SR()
       rec.continuous = true
       rec.interimResults = true
-      rec.lang = 'en-US'
+      rec.lang = localStorage.getItem('dojo_lang') === 'es' ? 'es-MX' : 'en-US'
       rec.onresult = (e: any) => {
         let text = ''
         for (let i = 0; i < e.results.length; i++) text += e.results[i][0].transcript
@@ -59,7 +59,7 @@ export default function VoiceDebrief() {
 
       {sessions.length === 0 ? (
         <div className="bg-neutral-900/80 border border-neutral-800 rounded-2xl p-4 text-sm text-neutral-500">
-          Log a session in The Climb first — debriefs attach to a recent session's notes.
+          Log a session first. What you say is saved with it.
         </div>
       ) : (
         <>

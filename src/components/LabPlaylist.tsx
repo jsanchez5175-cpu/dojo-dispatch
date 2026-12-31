@@ -2,11 +2,10 @@
 // LAB PLAYLIST — turns your worst logged matchups into a concrete training
 // routine instead of leaving you to guess what to drill tonight.
 import { useState, useMemo } from 'react'
-import { ROSTER, getMatchups, charactersUsed } from '../lib/dojoStore'
+import { ROSTER, getMatchups, getMain } from '../lib/dojoStore'
 
 export default function LabPlaylist({ onAskSensei }: { onAskSensei?: (prompt: string) => void }) {
-  const used = charactersUsed()
-  const [mine, setMine] = useState(used[0] || 'Ryu')
+  const [mine, setMine] = useState(getMain)
 
   const worst = useMemo(() => {
     return getMatchups(mine)
@@ -29,7 +28,7 @@ export default function LabPlaylist({ onAskSensei }: { onAskSensei?: (prompt: st
 
       {worst.length === 0 ? (
         <div className="bg-neutral-900/80 border border-neutral-800 rounded-2xl p-4 text-sm text-neutral-500">
-          Log at least 2 matches against a couple of matchups in The Climb's grid first — the playlist builds itself from that data.
+          Log at least 2 matches against a couple of matchups in Log a session, or on the versus screen — the playlist builds itself from that data.
         </div>
       ) : (
         <div className="space-y-3">
@@ -46,7 +45,7 @@ export default function LabPlaylist({ onAskSensei }: { onAskSensei?: (prompt: st
                   onClick={() => onAskSensei(
                     `My ${mine} is ${m.wins}-${m.losses} against ${m.vs}. Give me a focused 15-minute training-mode drill to close this gap — one specific thing to lab, not a generic matchup essay.`)}
                   className="mt-1 text-xs font-bold text-rose-400">
-                  🥋 Get tonight's drill →
+                  Get tonight's drill →
                 </button>
               )}
             </div>

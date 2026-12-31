@@ -49,35 +49,18 @@ export const DOSSIERS: Dossier[] = [
       'Give me a 20-minute Ingrid training-mode routine.',
     ],
   },
-  {
-    id: 'yasmien',
-    name: 'Yasmien',
-    tagline: 'EDIT ME — official tagline',
-    archetype: 'EDIT ME — archetype after first sessions (rushdown? zoner? grappler?)',
-    verified: false,
-    gameplan: [
-      'EDIT ME — core win condition #1 (what does she want the round to look like?)',
-      'EDIT ME — core win condition #2',
-      'EDIT ME — meter/system priority (Drive usage, super priorities)',
-    ],
-    keyTools: [
-      { name: 'EDIT ME — signature special', why: 'Why it defines her.' },
-      { name: 'EDIT ME — best normal', why: 'The button that wins neutral.' },
-      { name: 'EDIT ME — mix-up tool', why: 'How she opens people up.' },
-    ],
-    counterplay: [
-      'EDIT ME — her biggest exploitable weakness',
-      'EDIT ME — what to do when she starts her pressure',
-      'EDIT ME — the habit low-rank Yasmiens will all have',
-    ],
-    dayOne: [
-      'Training mode: learn her fastest punish button and one BnB.',
-      'Find which special is unsafe on block — that is what opponents will fish for.',
-      'Ranked set: 10 matches, fundamentals only, before learning setups.',
-    ],
-    senseiPrompts: [
-      'Build me a day-one gameplan for the newest SF6 character.',
-      'How do I fight against the newest SF6 character?',
-    ],
-  },
+  // Yasmine and Arjun are filled from the roster file (their profile, strengths and weak spots) by CharacterDossier's fallback below.
 ]
+
+import { FIGHTERS, DEC17 } from './fighters'
+for (const id of ['arjun', 'yasmine']) {
+  const f = FIGHTERS.find(x => x.id === id)!
+  DOSSIERS.unshift({
+    id, name: f.name, tagline: f.type, archetype: f.profile, verified: false,
+    gameplan: f.strengths.map(s => `Lean on this: ${s}.`),
+    keyTools: [{ name: 'First combo to learn', why: f.combo }, { name: 'Changed on December 17', why: DEC17[id] }],
+    counterplay: f.weaknesses.map(s => `Make it matter: ${s}.`),
+    dayOne: ['Fifteen minutes in training mode on the combo above, both sides.', 'Find which special is unsafe on block. That is what other players will fish for.', 'Ten matches with normals and anti-airs only, then add the rest.'],
+    senseiPrompts: [`Build me a day one ${f.name} plan for ranked.`, `How do I fight against ${f.name}?`],
+  })
+}

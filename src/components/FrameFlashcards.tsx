@@ -11,8 +11,9 @@ const STORE_KEY = 'dojo_flashcards'
 interface Card { id: string; character: string; move: string; situation: string; tier: Punishable['tier'] }
 interface ReviewState { box: number; due: string }
 
-function today() { return new Date().toISOString().slice(0, 10) }
-function addDays(days: number) { const d = new Date(); d.setDate(d.getDate() + days); return d.toISOString().slice(0, 10) }
+const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+function today() { return iso(new Date()) }
+function addDays(days: number) { const d = new Date(); d.setDate(d.getDate() + days); return iso(d) }
 
 function loadState(): Record<string, ReviewState> {
   try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}') } catch { return {} }

@@ -43,7 +43,7 @@ export default function CharacterDossier({ onAskSensei }: { onAskSensei?: (promp
         <div className="text-[11px] text-neutral-400 mt-2">{d.archetype}</div>
         {!d.verified && (
           <div className="text-[10px] text-yellow-500/90 mt-2">
-            ⚠ Early dossier — details pending in-game verification. Trust your training mode.
+            Early dossier — details pending in-game verification. Trust your training mode.
           </div>
         )}
       </div>
@@ -61,9 +61,9 @@ export default function CharacterDossier({ onAskSensei }: { onAskSensei?: (promp
 
       {side === 'play' ? (
         <>
-          <Section title="🎯 Gameplan" items={d.gameplan} />
+          <Section title="Gameplan" items={d.gameplan} />
           <div className="bg-neutral-900/80 border border-neutral-800 rounded-2xl p-4">
-            <div className="text-sm font-bold mb-2">🔑 Key tools</div>
+            <div className="text-sm font-bold mb-2">Key tools</div>
             {d.keyTools.map((k, i) => (
               <div key={i} className="border-b border-dashed border-neutral-800 py-2">
                 <div className="text-xs font-bold">{k.name}</div>
@@ -71,15 +71,15 @@ export default function CharacterDossier({ onAskSensei }: { onAskSensei?: (promp
               </div>
             ))}
           </div>
-          <Section title="📅 First hour" items={d.dayOne} />
+          <Section title="First hour" items={d.dayOne} />
         </>
       ) : (
-        <Section title="🛡️ Counterplay" items={d.counterplay} />
+        <Section title="Counterplay" items={d.counterplay} />
       )}
 
       {onAskSensei && (
         <div className="bg-neutral-900/80 border border-neutral-800 rounded-2xl p-4">
-          <div className="text-sm font-bold mb-2">🥋 Take it to Sensei</div>
+          <div className="text-sm font-bold mb-2">Take it to Sensei</div>
           {d.senseiPrompts.map((p, i) => (
             <button key={i} onClick={() => onAskSensei(p)}
               className="block w-full text-left text-xs text-rose-400 font-semibold py-1.5 border-b border-dashed border-neutral-800">

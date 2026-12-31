@@ -26,7 +26,8 @@ function set<T>(key: string, value: T): T {
   return value
 }
 
-export const today = () => new Date().toISOString().slice(0, 10)
+// the player's own day, not Greenwich's: an evening session used to land on tomorrow
+export const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` }
 
 export function getSessions(): SessionLog[] { return get<SessionLog[]>('sessions', []) }
 export function addSession(s: Omit<SessionLog, 'id'>): SessionLog[] {
@@ -44,7 +45,8 @@ export function appendSessionNote(id: string, note: string): SessionLog[] {
   return set('sessions', list)
 }
 export function getMatchups(character: string): MatchupLog[] {
-  return get<MatchupLog[]>('mu_' + character, [])
+  const list = get<MatchupLog[]>('mu_' + character, [])
+  return !list.length && character === 'Yasmine' ? get<MatchupLog[]>('mu_Yasmien', []) : list // she was misspelled before Dec 28
 }
 export function bumpMatchup(character: string, vs: string, won: boolean): MatchupLog[] {
   const list = getMatchups(character)
@@ -71,5 +73,11 @@ export function totals(character?: string): { wins: number; losses: number } {
 export const ROSTER = [
   'Ryu','Ken','Luke','Jamie','Chun-Li','Guile','Kimberly','Juri','Blanka','Dhalsim',
   'E. Honda','Dee Jay','Manon','Marisa','JP','Zangief','Lily','Cammy','Rashid','A.K.I.',
-  'Ed','Akuma','M. Bison','Terry','Mai','Elena','Sagat','C. Viper','Alex','Ingrid','Yasmien',
+  'Ed','Akuma','M. Bison','Terry','Mai','Elena','Sagat','C. Viper','Alex','Ingrid','Yasmine','Arjun',
 ]
+
+// Who you play and who you are fighting: chosen once, used by every room.
+export const getMain = () => get<string>('main', charactersUsed()[0] || 'Ryu')
+export const setMain = (n: string) => set('main', n)
+export const getRival = () => get<string>('rival', getMain() === 'Ken' ? 'Luke' : 'Ken')
+export const setRival = (n: string) => set('rival', n)

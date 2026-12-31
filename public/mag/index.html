@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14110f"><title>Quarter Circle</title><link rel="stylesheet" href="mag.css"></head><body class="solo"><div id="h"></div><script>
+// SF6: open to everybody until billing is live. The app writes dojo_live when it is (see BookBridge.tsx)
+const g=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+window.MAGCFG={home:()=>{location.href='/'},homeName:'Back to the dojo',member:()=>g('dojo_live')!=='1'||g('dojo_pro')==='true',
+pay:()=>{location.href='/?pay=mag'},btn:'Insert coin',wall:['Members only!','One story is free. Dojo Pro opens the whole magazine, the poster and every back issue.']};
+</script><script src="mag.js"></script><script src="issue.js"></script><script>
+const M=[new Mag(QUARTER_CIRCLE,document.getElementById('h'))];M[0].resume();
+addEventListener('keydown',e=>{if(document.querySelector('.sheet'))return;const m=M[0],d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d&&m.I.pages[m.i+d])m.go(m.I.pages[m.i+d].id)});
+// coming back from the shop window: open the pages if they paid
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()})</script></body></html>

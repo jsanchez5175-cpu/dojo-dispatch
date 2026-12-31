@@ -4,6 +4,7 @@
 // AI Sensei hook for exact punishes with YOUR character.
 import { useState } from 'react'
 import { PUNISH_DATA, TIER_GUIDE, PUNISH_DISCLAIMER, Punishable } from '../lib/punishData'
+import { getRival, getMain } from '../lib/dojoStore'
 
 const TIER_COLOR: Record<Punishable['tier'], string> = {
   light: 'text-sky-300 border-sky-800',
@@ -16,7 +17,7 @@ const TIER_LABEL: Record<Punishable['tier'], string> = {
 }
 
 export default function PunishFinder({ onAskSensei }: { onAskSensei?: (prompt: string) => void }) {
-  const [vs, setVs] = useState('Ken')
+  const [vs, setVs] = useState(() => PUNISH_DATA.some(d => d.character === getRival()) ? getRival() : 'Ken')
   const data = PUNISH_DATA.find(d => d.character === vs)
 
   return (
@@ -46,9 +47,9 @@ export default function PunishFinder({ onAskSensei }: { onAskSensei?: (prompt: s
           {onAskSensei && (
             <button
               onClick={() => onAskSensei(
-                `With my character, what is the optimal punish when ${vs}'s "${e.move}" is blocked (${TIER_LABEL[e.tier].toLowerCase()} window)? Give me one combo to drill.`)}
+                `With ${getMain()}, what is the optimal punish when ${vs}'s "${e.move}" is blocked (${TIER_LABEL[e.tier].toLowerCase()} window)? Give me one combo to drill.`)}
               className="mt-2 text-xs font-bold text-rose-400">
-              🥋 Ask Sensei: exact punish for my character →
+              Ask Sensei: exact punish for my character →
             </button>
           )}
         </div>

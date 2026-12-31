@@ -3,7 +3,7 @@
 // player's own data; Capcom exposes no public API, so we never scrape).
 import { useMemo, useState } from 'react'
 import {
-  ROSTER, GameMode, addSession, getSessions, deleteSession,
+  ROSTER, GameMode, addSession, getMain, getRival, getSessions, deleteSession,
   getMatchups, bumpMatchup, seriesFor, totals, today,
 } from '../lib/dojoStore'
 
@@ -16,11 +16,11 @@ const RANKS: [number, string, string][] = [
 const rankFor = (lp: number) => RANKS.find(([min]) => lp >= min) ?? RANKS[RANKS.length - 1]
 
 export default function TheClimb() {
-  const [char, setChar] = useState('Ryu')
+  const [char, setChar] = useState(getMain)
   const [mode, setMode] = useState<GameMode>('ranked')
   const [pts, setPts] = useState(''); const [w, setW] = useState(''); const [l, setL] = useState('')
   const [note, setNote] = useState('')
-  const [muVs, setMuVs] = useState('Ken')
+  const [muVs, setMuVs] = useState(getRival)
   const [, force] = useState(0); const refresh = () => force(x => x + 1)
 
   const series = useMemo(() => seriesFor(char, mode), [char, mode, ,])
@@ -123,7 +123,7 @@ export default function TheClimb() {
       </div>
 
       <div className="bg-neutral-900/80 border border-neutral-800 rounded-2xl p-4 space-y-2">
-        <div className="text-sm font-bold">📈 Log tonight's session</div>
+        <div className="text-sm font-bold">Log tonight's session</div>
         <div className="flex gap-2">
           <input className={inp} inputMode="numeric" placeholder={mode === 'master' ? 'MR now' : 'LP now'} value={pts} onChange={e => setPts(e.target.value)} />
           <input className={inp + ' max-w-[70px]'} inputMode="numeric" placeholder="W" value={w} onChange={e => setW(e.target.value)} />
@@ -135,7 +135,7 @@ export default function TheClimb() {
 
       <div className="bg-neutral-900/80 border border-neutral-800 rounded-2xl p-4">
         <div className="flex items-center justify-between mb-2">
-          <div className="text-sm font-bold">⚔️ Matchup grid</div>
+          <div className="text-sm font-bold">Matchup grid</div>
           <div className="text-[11px] text-neutral-400">{tot.wins}W · {tot.losses}L lifetime</div>
         </div>
         <div className="flex gap-2 mb-3">
@@ -162,7 +162,7 @@ export default function TheClimb() {
       </div>
 
       <div className="bg-neutral-900/80 border border-neutral-800 rounded-2xl p-4">
-        <div className="text-sm font-bold mb-2">🗒️ Recent sessions</div>
+        <div className="text-sm font-bold mb-2">Recent sessions</div>
         {sessions.length === 0 && <div className="text-xs text-neutral-500">No sessions yet — log the first one above.</div>}
         {sessions.map(s => (
           <div key={s.id} className="flex items-center gap-2 border-b border-dashed border-neutral-800 py-2 text-xs">

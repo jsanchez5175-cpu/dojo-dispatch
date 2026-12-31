@@ -69,7 +69,7 @@ export default function CommunityTierList() {
 
       {status === 'unconfigured' && (
         <div className="bg-yellow-900/20 border border-yellow-800/50 rounded-2xl p-4 text-xs text-yellow-200 leading-relaxed">
-          Voting backend isn't set up yet. Add an Upstash Redis database to this Vercel project (Storage → Create Database → Upstash) — the env vars wire themselves up automatically. See the comment header in <code>src/app/api/tierlist/route.ts</code> for details.
+          Everyone’s votes are not switched on yet. Yours are kept on this phone.
         </div>
       )}
 

@@ -3,12 +3,12 @@
 // writes up a practice gameplan styled after them so training mode has a
 // specific playstyle to prep for instead of generic drilling.
 import { useState } from 'react'
-import { ROSTER } from '../lib/dojoStore'
+import { ROSTER, getMain } from '../lib/dojoStore'
 import { PRO_PLAYERS } from '../lib/proPlayers'
 
 export default function GhostRival({ onAskSensei }: { onAskSensei?: (prompt: string) => void }) {
   const [proKey, setProKey] = useState(PRO_PLAYERS[0].key)
-  const [mine, setMine] = useState('Ryu')
+  const [mine, setMine] = useState(getMain)
   const pro = PRO_PLAYERS.find(p => p.key === proKey)!
 
   return (
@@ -43,7 +43,7 @@ export default function GhostRival({ onAskSensei }: { onAskSensei?: (prompt: str
           onClick={() => onAskSensei(
             `I want to train against ${pro.name}'s style (${pro.main} — ${pro.style}) using my ${mine}. Write me a training-mode routine that recreates their habits and pressure so I can drill the specific reads and punishes I'd need against a player like them.`)}
           className="w-full bg-rose-600 hover:bg-rose-500 rounded-lg py-2.5 text-sm font-bold">
-          🥋 Ask Sensei: build the ghost session →
+          Ask Sensei: build the ghost session →
         </button>
       )}
 
