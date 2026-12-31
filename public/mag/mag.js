@@ -69,7 +69,7 @@ class Mag{
   cur(){return this.I.pages[this.i]}
   near(){const k=this.st.children;for(let i=Math.max(0,this.i-1);i<=Math.min(k.length-1,this.i+3);i++)k[i].querySelectorAll('[data-bg]').forEach(e=>{e.style.backgroundImage=`url(${e.dataset.bg})`;e.removeAttribute('data-bg')})}
   mark(first){const w=this.st.clientWidth||1;if(!first)this.i=Math.min(this.I.pages.length-1,Math.round(this.st.scrollLeft/w));this.near();const p=this.cur();
-    $('.pn',this.bar).textContent=(this.i+1)+' / '+this.I.pages.length;const has=!!p.b;$('[data-a=read]',this.bar).disabled=!has;const sv=$('[data-a=save]',this.bar);sv.disabled=!has;const on=this.saved().includes(p.id);sv.classList.toggle('on',on);$('span',sv).textContent=on?'Saved':'Save';
+    $('.pn',this.bar).textContent=(this.i+1)+' / '+this.I.pages.length;const sv=$('[data-a=save]',this.bar);const on=this.saved().includes(p.id);sv.classList.toggle('on',on);$('span',sv).textContent=on?'Saved':'Save';
     if(!first&&this.i)put(this.k+'at',p.id);this.root.querySelectorAll('.demo').forEach(w=>{const on=!this.root.hidden&&w.closest('.pg').dataset.id===p.id;w.want=on;on?w.wake():w.sleep()})}
   saved(){return get(this.k+'sv',[])}
   save(id){id=id||this.cur().id;let s=this.saved();s=s.includes(id)?s.filter(x=>x!==id):[id,...s];put(this.k+'sv',s);this.mark();return s.includes(id)}
@@ -81,7 +81,7 @@ class Mag{
     const rack=()=>{const g=el('div','rack');(this.I.rack||[]).forEach(r=>{const here=r.issue===this.I.issue,b=el('button',r.soon?'soon':'',`<span class="cv"${r.img?` style="background-image:url(p/${r.img}.jpg)"`:''}><em>${this.I.name}</em></span><b>${r.name}</b><i>${here?'You are reading it':r.soon||r.line||''}</i>`);if(r.soon)b.disabled=true;else b.onclick=()=>{o.shut();here?this.go(this.I.pages[0].id,1):this.I.open&&this.I.open(r.issue)};g.append(b)});body.append(g)};
     const show=t=>{[...tabs.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));body.innerHTML='';if(t==='r')return rack();const s=this.saved();const L=t==='a'?this.I.pages.filter(p=>p.t):s.map(id=>this.I.pages.find(p=>p.id===id)).filter(Boolean);if(!L.length)body.append(el('p','nil','Nothing saved yet. Tap Save on any page and it waits for you here.'));L.forEach(p=>body.append(row(p)))};
     [['a','All pages'],['s','Saved'],['r','Back issues']].forEach(([k,t])=>{const b=el('button','',t);b.dataset.t=k;b.onclick=()=>show(k);tabs.append(b)});show('a');x.focus()}
-  read(id){const L=this.I.pages.filter(p=>p.b);let p=id?L.find(q=>q.id===id):this.cur();if(!p||!p.b)return;
+  read(id){const L=this.I.pages.filter(p=>p.b);let p=id?L.find(q=>q.id===id):this.cur();if(p&&!p.b){p=L.find(q=>q.n>p.n)||L[L.length-1];p&&this.go(p.id,1)}if(!p)return;
     const o=this.sheet('rd','Reading mode'),R=get('mag_rd',{z:20,p:this.I.key==='qc'?'dk':'lt',f:'s'});
     const h=el('header'),x=el('button','ix',ic('x')),a=el('button','aa','Aa'),sv=el('button','ix sv',ic('save'));x.setAttribute('aria-label','Close');a.setAttribute('aria-label','Text size and paper');sv.setAttribute('aria-label','Save');const pr=el('div','pr','<i></i>');h.append(x,el('span','ti',''),a,sv);o.append(h,pr);
     const set=el('div','set');set.hidden=true;o.append(set);const art=el('article');o.append(art);
