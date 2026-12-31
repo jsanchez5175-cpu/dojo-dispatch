@@ -24,6 +24,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* The audiobook: the book first, then the shared fleet reader */}
         <script src="/book.js" defer />
         <script src="/fleet-audiobook.js" defer />
+        {/* The shelf: early release, shop, follow us. The menu button opens it (Dec 30, 2026) */}
+        <script dangerouslySetInnerHTML={{ __html: `window.FLEET_TRAY={app:'sf6',art:'/art/stage/in-1.jpg'}` }} />
+        <script src="/fleet-tray.js" defer />
         {/* The opening: once per phone, on the front page only (Dec 28, 2026) */}
         <script dangerouslySetInnerHTML={{ __html: `if(location.pathname==='/')window.ENTRANCE={app:'dojodispatch',im:['/art/stage/in-1.jpg','/art/stage/in-2.jpg','/art/stage/in-3.jpg'],ln:['Next train, one more set.','Tape up.','Who’s first?'],t:'DOJO DISPATCH',s:'Your corner, between rounds.',b:'Step up',p:'ember',c:'#ffd21f',n:98};if(window.ENTRANCE&&document.documentElement.lang==='es'){ENTRANCE.ln=['El siguiente tren, una más.','Véndate.','¿Quién va primero?'];ENTRANCE.s='Tu esquina, entre rondas.';ENTRANCE.b='Súbete';var bs=setInterval(function(){var k=document.querySelector('#entr .sk');if(k){k.textContent='Saltar';clearInterval(bs)}},60);setTimeout(function(){clearInterval(bs)},9000)}` }} />
         <script src="/entrance.js" defer />
